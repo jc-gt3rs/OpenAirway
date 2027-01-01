@@ -74,12 +74,12 @@ struct VerifyResponse: Decodable {
 
 /// Async/await API client for the Airway license server.
 ///
-/// Base URL: `https://jc.didthat.lol/airway`
+/// Base URL: `https://jc.airway.fan/airway`
 ///
 /// All methods distinguish network failures from server rejections via
 /// `LicenseAPIError` so callers can implement the correct retry/lockout policy.
 enum LicenseAPIClient {
-    private static let baseURL = URL(string: "https://jc.didthat.lol/airway")!
+    private static let baseURL = URL(string: "https://jc.airway.fan/airway")!
 
     private static let session: URLSession = {
         let config = URLSessionConfiguration.default

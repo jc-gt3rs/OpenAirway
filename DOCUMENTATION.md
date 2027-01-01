@@ -68,7 +68,7 @@ The main SwiftUI application. It provides the user interface (menu bar item, pop
 | `Shared/HelperProtocol.swift` | `@objc` protocol defining the XPC interface (`getFanInfo`, `getSystemTemperature`, `setFanMode`, `getVersion`). Also contains `FanInfoDTO` — an `NSSecureCoding`-compliant data transfer object — and the `FanMode` enum. Shared by both targets. |
 | `Shared/Preset.swift` | `Preset` model (name, mode — RPM or percentage —, value, optional SF Symbol) and `PresetStore`, an `ObservableObject` that persists presets and the active preset ID to `UserDefaults` as JSON. |
 | `License/LicenseManager.swift` | `ObservableObject` state machine driving license/trial/paywall UI. States: `loading`, `noToken`, `beta`, `trial(daysRemaining:)`, `trialExpired`, `paid`, `paidVerificationPending`, `paidLocked`, `activating`. Verifies tokens locally first, calls the server only when required (near-expiry paid tokens, activation, trial start), and enforces a 3-day grace period with exponential-backoff rate limiting on activation attempts. |
-| `License/LicenseAPIClient.swift` | Async/await client for `https://jc.didthat.lol/airway`. Endpoints: `/license/trial/start`, `/license/activate`, `/license/verify`. Distinguishes `networkFailure` (soft, retryable) from `serverRejection` (authoritative denial) via `LicenseAPIError`. |
+| `License/LicenseAPIClient.swift` | Async/await client for `https://jc.airway.fan/airway`. Endpoints: `/license/trial/start`, `/license/activate`, `/license/verify`. Distinguishes `networkFailure` (soft, retryable) from `serverRejection` (authoritative denial) via `LicenseAPIError`. |
 | `License/TokenVerifier.swift` | Verifies ES256-signed JWT license tokens against an embedded P-256 public key (via CryptoKit) and decodes the payload into a `LicenseToken`. Tokens that fail signature verification are discarded. |
 | `License/KeychainStore.swift` | Minimal Keychain wrapper (`kSecClassGenericPassword`) for saving, loading, and deleting the license JWT, accessible after first unlock. |
 | `License/MachineID.swift` | Derives a stable hardware identifier from IOKit's `IOPlatformUUID`, used to bind licenses to a machine. |
@@ -264,7 +264,7 @@ Tokens are ES256-signed JWTs verified locally against an embedded P-256 public k
 
 ### Server API
 
-`LicenseAPIClient` talks to `https://jc.didthat.lol/airway`:
+`LicenseAPIClient` talks to `https://jc.airway.fan/airway`:
 
 | Endpoint | Purpose |
 |---|---|
@@ -278,7 +278,7 @@ Licenses are bound to a machine via `MachineID.platformUUID` (IOKit's `IOPlatfor
 
 ## Telemetry & Feedback
 
-The licensed edition reports crashes and collects feedback, both POSTed to the license server host (`https://jc.didthat.lol/airway`). Telemetry is best-effort and fire-and-forget — a telemetry failure never blocks the UI or affects fan control.
+The licensed edition reports crashes and collects feedback, both POSTed to the license server host (`https://jc.airway.fan/airway`). Telemetry is best-effort and fire-and-forget — a telemetry failure never blocks the UI or affects fan control.
 
 | File | Purpose |
 |---|---|

@@ -32,7 +32,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://jc.didthat.lol/airway/updates/appcast.xml</string>
+	<string>https://jc.airway.fan/airway/updates/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>H5Y0Jb7dwczIX8/mayJKXqXqCKm5lSy5S6cvSfQJMz0=</string>
 	<key>SUScheduledCheckInterval</key>

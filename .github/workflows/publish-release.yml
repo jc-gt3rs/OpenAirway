@@ -13,7 +13,7 @@ on:
       dmg_url:
         description: "Direct download URL of the DMG"
         required: true
-        default: "https://jc.didthat.lol/airway/updates/releases/Airway-latest.dmg"
+        default: "https://jc.airway.fan/airway/updates/releases/Airway-latest.dmg"
       sha256:
         description: "SHA-256 of the DMG (shasum -a 256 Airway.dmg)"
         required: true

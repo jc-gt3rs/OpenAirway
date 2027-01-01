@@ -80,7 +80,7 @@ struct TelemetryContext: Encodable {
 
 enum TelemetryReporter {
     /// Must match the base URL used by LicenseAPIClient.
-    private static let baseURL = URL(string: "https://jc.didthat.lol/airway")!
+    private static let baseURL = URL(string: "https://jc.airway.fan/airway")!
 
     private static let session: URLSession = {
         let config = URLSessionConfiguration.default
